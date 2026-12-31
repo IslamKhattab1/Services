@@ -362,7 +362,8 @@ html[data-theme="light"] .tier-inc li::before { color: var(--muted); }
 html[lang="ar"] .oc-head { letter-spacing: 0; text-transform: none; font-size: 13px; }
 .oc-head .badge { letter-spacing: 0; text-transform: none; font-weight: 400; }
 .oc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 10px; border-block-end: 1px dashed var(--border); font-size: 13.5px; color: var(--muted); }
-.oc-row b { color: var(--text); font-weight: 600; font-size: 13.5px; text-align: end; }
+.oc-row > span { flex: 0 0 auto; white-space: nowrap; }
+.oc-row b { color: var(--text); font-weight: 600; font-size: 13.5px; text-align: end; min-width: 0; }
 .oc-total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px 4px; }
 .oc-total span { font-size: 13.5px; color: var(--muted); }
 .oc-total b { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
