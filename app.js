@@ -130,3 +130,17 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+/* gallery thumbnails */
+(function () {
+  var main = document.getElementById('gallery-main');
+  if (!main) return;
+  document.querySelectorAll('.thumb').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = btn.getAttribute('data-shot');
+      if (src) main.setAttribute('src', src);
+      document.querySelectorAll('.thumb').forEach(function (b) { b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+    });
+  });
+})();

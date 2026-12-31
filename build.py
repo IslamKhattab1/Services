@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 from content import (SITE, STATS, RATING, PACKAGES, ADDONS, DELIVERABLES, STEPS,
                      NEEDS, PAYMENT, FAQ, SERVICES, REVIEWS)
+import reviews as RV
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CB = SITE["canonical_base"]
@@ -248,27 +249,131 @@ def faq_block(lang):
 </section>"""
 
 
-def reviews_block(lang, featured_only=False):
+def svc_badge(lang, svc):
     ar = lang == "ar"
-    pool = [r for r in REVIEWS if r["featured"]] if featured_only else REVIEWS
-    cards = ""
-    for r in pool:
-        cards += f"""<article class="rev">
-        <div class="rev-top"><span class="stars" aria-label="{r['rating']}">★★★★★</span><b>{r['rating']}</b></div>
-        <p class="rev-text">{e(r['text_ar'] if ar else r['text_en'])}</p>
+    if not svc.get("reviews"):
+        label = "جديد" if ar else "New"
+        return '<span class="badge badge-sm">' + label + '</span>'
+    return (f'<span class="badge badge-sm"><span class="star" aria-hidden="true">★</span>'
+            f'<b>{svc["rating"]}</b><span class="badge-sep">·</span>'
+            f'<span>{svc["reviews"]} {"تقييمًا" if ar else "reviews"}</span></span>')
+
+
+def tags_block(lang, svc):
+    ar = lang == "ar"
+    tags = svc["tags_ar"] if ar else svc["tags_en"]
+    chips = "".join(f'<span class="tag">{e(t)}</span>' for t in tags)
+    return f'<div class="tags">{chips}</div>'
+
+
+def gallery_block(lang, svc):
+    ar = lang == "ar"
+    b = L[lang]["asset"]
+    imgs = svc["gallery"]
+    if not imgs:
+        return ""
+    main = imgs[0]
+    thumbs = "".join(
+        f'<button class="thumb{" is-on" if i == 0 else ""}" type="button" data-shot="{b}assets/img/gallery/{g}.webp">'
+        f'<img src="{b}assets/img/gallery/{g}.webp" alt="" loading="lazy" width="200" height="120"></button>'
+        for i, g in enumerate(imgs)
+    )
+    return f"""<section class="block gallery-block">
+        <h2>{'أعمال من نفس النوع' if ar else 'Work of the same kind'}</h2>
+        <figure class="gallery">
+          <img class="gallery-main" id="gallery-main" src="{b}assets/img/gallery/{main}.webp" alt="{'نموذج من أعمال إسلام خطاب' if ar else 'A sample of Islam Khattab work'}" width="1100" height="660">
+          <div class="thumbs">{thumbs}</div>
+        </figure>
+      </section>"""
+
+
+def provider_block(lang):
+    ar = lang == "ar"
+    b = L[lang]["asset"]
+    return f"""<section class="section" id="provider">
+  <div class="wrap">
+    <div class="provider">
+      <img class="provider-photo" src="{b}assets/img/islam-khattab.webp" alt="{e(SITE['name_ar'] if ar else SITE['name_en'])}" width="500" height="500" loading="lazy">
+      <div class="provider-body">
+        <h2>{e(SITE['name_ar'] if ar else SITE['name_en'])}</h2>
+        <p class="provider-role">{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</p>
+        <p class="muted">{'أعمل مع فرق في الخليج ومصر عن بُعد: لوحات مؤشرات وتقارير تنفيذية على Excel وPower BI وLooker Studio، من ملف البيانات الخام إلى تقرير يُستخدم كل شهر.' if ar else 'I work remotely with teams across the Gulf and Egypt: dashboards and management reports in Excel, Power BI and Looker Studio, from a raw data file to a report used every month.'}</p>
+        <div class="provider-stats">
+          <div><b>{RATING['score']}</b><span>{'من 65 تقييمًا' if ar else 'from 65 reviews'}</span></div>
+          <div><b>341</b><span>{'مشروعًا منفَّذًا' if ar else 'projects delivered'}</span></div>
+          <div><b>{'2–3' if ar else '2–3'}</b><span>{'أيام عمل للتسليم' if ar else 'working days to deliver'}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def review_cards(lang, items):
+    ar = lang == "ar"
+    out = ""
+    for r in items:
+        text = r["text_ar"]
+        note = ""
+        if not ar:
+            if r["text_en"]:
+                text = r["text_en"]
+            else:
+                note = '<span class="rev-note">(written in Arabic)</span>'
+        out += f"""<article class="rev">
+        <div class="rev-top"><span class="stars" aria-label="{r['rating']}">{'★' * r['stars']}</span><b>{r['rating']}</b></div>
+        <p class="rev-text">{e(text)}</p>
+        {note}
         <div class="rev-who"><b>{e(r['name_ar'] if ar else r['name_en'])}</b><span>{e(r['work_ar'] if ar else r['work_en'])}</span></div>
       </article>"""
+    return out
+
+
+def dist_block(lang, items, total_label):
+    ar = lang == "ar"
+    d = RV.distribution(items)
+    total = sum(d.values()) or 1
+    rows = ""
+    for star in (5, 4, 3, 2, 1):
+        pct = round(d[star] * 100 / total)
+        rows += (f'<div class="dist-row"><span class="dist-star">{star} ★</span>'
+                 f'<span class="dist-bar"><i style="width:{pct}%"></i></span>'
+                 f'<span class="dist-n">{d[star]}</span></div>')
+    return f'<div class="dist"><div class="dist-head"><b>{total_label}</b></div>{rows}</div>'
+
+
+def reviews_block(lang, key=None, limit=None):
+    ar = lang == "ar"
+    items = RV.for_key(key) if key else RV.ALL
+    if key and not items:
+        msg = ('لا توجد تقييمات على هذه الخدمة بعد. '
+               'تقييماتي السابقة على الخدمات الأخرى معروضة في الصفحة الرئيسية.'
+               if ar else 'No reviews on this service yet. My reviews on the other services are on the home page.')
+        return f"""<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head"><h2>{'تقييمات العملاء' if ar else 'Client reviews'}</h2><p class="muted">{msg}</p></div>
+  </div>
+</section>"""
+    shown = items[:limit] if limit else items
+    avg = (f'{RATING["score"]}' if not key else (next((x["rating"] for x in SERVICES if x["key"] == key), RATING["score"])))
+    label = f'{avg} · {len(items)} {"تقييمًا" if ar else "reviews"}'
+    note_tail = ('كل تقييم معروض بعنوان الخدمة التي كُتب عنها، والنص كما كتبه العميل.'
+                 if ar else "Each review is shown with the service it was written for, and the text is the client's own.")
+    more = ""
+    if limit and len(items) > limit:
+        more = f'<p class="muted small">{"عرض" if ar else "Showing"} {limit} {"من" if ar else "of"} {len(items)}</p>'
     return f"""<section class="section" id="reviews">
   <div class="wrap">
     <div class="section-head row">
       <div>
         <span class="eyebrow">{'آراء العملاء' if ar else 'Client reviews'}</span>
-        <h2>{'تقييمات من مشاريع سابقة' if ar else 'Reviews from past projects'}</h2>
+        <h2>{'تقييمات العملاء' if ar else 'Client reviews'}</h2>
       </div>
-      {rating_badge(lang)}
     </div>
-    <div class="revs">{cards}</div>
-    <p class="muted small">{'كل تقييم يخص العمل المذكور تحته، والنص منقول كما كتبه العميل.' if ar else 'Each review is for the work named under it, and the text is as the client wrote it.'}</p>
+    {dist_block(lang, items, label)}
+    <div class="revs">{review_cards(lang, shown)}</div>
+    {more}
+    <p class="muted small">{note_tail}</p>
   </div>
 </section>"""
 
@@ -345,7 +450,7 @@ def card(lang, svc):
     return f"""<a class="svc-card" href="{url(lang, 'service-' + svc['slug'] + '.html')}">
       <div class="card-media"><img src="{L[lang]['asset']}assets/img/{svc['img']}" alt="{'نموذج من أعمال إسلام خطاب' if ar else 'A sample of Islam Khattab work'}: {e(svc['t_ar'] if ar else svc['t_en'])}" loading="lazy" width="1200" height="750"></div>
       <div class="card-body">
-        <div class="card-top"><span class="card-num">{svc['num']}</span>{rating_badge(lang, small=True)}</div>
+        <div class="card-top"><span class="card-num">{svc['num']}</span>{svc_badge(lang, svc)}</div>
         <h3>{e(svc['t_ar'] if ar else svc['t_en'])}</h3>
         <p class="card-desc">{e(svc['short_ar'] if ar else svc['short_en'])}</p>
         <ul class="card-meta">
@@ -418,7 +523,8 @@ def index_page(lang):
         deliverables(lang),
         steps_block(lang),
         payment_block(lang),
-        reviews_block(lang, featured_only=True),
+        reviews_block(lang, limit=12),
+        provider_block(lang),
         faq_block(lang),
         cta_band(lang),
         "</main>",
@@ -455,11 +561,10 @@ def service_page(lang, svc):
         <span class="eyebrow">{'خدمة' if ar else 'Service'} {svc['num']}</span>
         <h1>{e(name)}</h1>
         <p class="lead">{e(short)}</p>
-        <div class="listing-badges">{rating_badge(lang)}<span class="badge">{e(svc['meta_ar'] if ar else svc['meta_en'])}</span></div>
+        <div class="listing-badges">{svc_badge(lang, svc)}{tags_block(lang, svc)}</div>
       </header>
-      <figure class="listing-media">
-        <img src="{a}assets/img/{svc['img']}" alt="{'نموذج من أعمال إسلام خطاب' if ar else 'A sample of Islam Khattab work'}: {e(name)}" width="1200" height="750">
-      </figure>
+      {gallery_block(lang, svc)}
+
       <section class="block">
         <h2>{'لمن تناسب' if ar else 'A good fit if'}</h2>
         <p>{e(svc['suits_ar'] if ar else svc['suits_en'])}</p>
@@ -490,7 +595,8 @@ def service_page(lang, svc):
   </div>""",
         steps_block(lang),
         faq_block(lang),
-        reviews_block(lang),
+        reviews_block(lang, key=svc['key']),
+        provider_block(lang),
         cta_band(lang),
         "</main>",
         f"""<div class="mobar" id="mobar">
