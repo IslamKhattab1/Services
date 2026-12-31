@@ -275,7 +275,7 @@ def gallery_block(lang, svc):
     main = imgs[0]
     thumbs = "".join(
         f'<button class="thumb{" is-on" if i == 0 else ""}" type="button" data-shot="{b}assets/img/gallery/{g}.webp">'
-        f'<img src="{b}assets/img/gallery/{g}.webp" alt="" loading="lazy" width="200" height="120"></button>'
+        f'<img src="{b}assets/img/gallery/{g}.webp" alt="" width="200" height="120"></button>'
         for i, g in enumerate(imgs)
     )
     return f"""<section class="block gallery-block">
@@ -293,7 +293,7 @@ def provider_block(lang):
     return f"""<section class="section" id="provider">
   <div class="wrap">
     <div class="provider">
-      <img class="provider-photo" src="{b}assets/img/islam-khattab.webp" alt="{e(SITE['name_ar'] if ar else SITE['name_en'])}" width="500" height="500" loading="lazy">
+      <img class="provider-photo" src="{b}assets/img/islam-khattab.webp" alt="{e(SITE['name_ar'] if ar else SITE['name_en'])}" width="500" height="500">
       <div class="provider-body">
         <h2>{e(SITE['name_ar'] if ar else SITE['name_en'])}</h2>
         <p class="provider-role">{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</p>
@@ -448,7 +448,7 @@ def card(lang, svc):
     pmin = min(p["price"] for p in PACKAGES)
     dmin = PACKAGES[0]
     return f"""<a class="svc-card" href="{url(lang, 'service-' + svc['slug'] + '.html')}">
-      <div class="card-media"><img src="{L[lang]['asset']}assets/img/{svc['img']}" alt="{'نموذج من أعمال إسلام خطاب' if ar else 'A sample of Islam Khattab work'}: {e(svc['t_ar'] if ar else svc['t_en'])}" loading="lazy" width="1200" height="750"></div>
+      <div class="card-media"><img src="{L[lang]['asset']}assets/img/{svc['img']}" alt="{'نموذج من أعمال إسلام خطاب' if ar else 'A sample of Islam Khattab work'}: {e(svc['t_ar'] if ar else svc['t_en'])}" width="1200" height="750"></div>
       <div class="card-body">
         <div class="card-top"><span class="card-num">{svc['num']}</span>{svc_badge(lang, svc)}</div>
         <h3>{e(svc['t_ar'] if ar else svc['t_en'])}</h3>
