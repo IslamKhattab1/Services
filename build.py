@@ -485,11 +485,11 @@ def index_page(lang):
     ar = lang == "ar"
     other = "en/index.html" if ar else "../index.html"
     title = (SITE["title_ar"] + " — الخدمات") if ar else (SITE["title_en"] + " — Services")
-    desc = ("خمس خدمات تحليل بيانات: لوحات Excel التفاعلية، لوحات Power BI، تقارير Looker Studio، تنظيف البيانات، "
-            "والتقارير والتحليل. ثلاث باقات بأسعار ومدة وتعديلات واضحة، وطلب مباشر على واتساب."
+    desc = ("أربع خدمات تحليل بيانات: لوحات Excel التفاعلية، لوحات Power BI، تقارير Looker Studio، "
+            "وتدريب إعداد لوحة إكسل. ثلاث باقات بأسعار ومدة وتعديلات واضحة، وطلب مباشر على واتساب."
             if ar else
-            "Five data services: interactive Excel dashboards, Power BI dashboards, Looker Studio reporting, "
-            "data cleaning, and reporting and analysis. Three packages with clear prices, durations and revisions, ordered directly on WhatsApp.")
+            "Four data services: interactive Excel dashboards, Power BI dashboards, Looker Studio reporting, "
+            "and Excel dashboard training. Three packages with clear prices, durations and revisions, ordered directly on WhatsApp.")
     canonical = CB + ("index.html" if ar else "en/index.html")
     hero_msg = ("مرحبًا إسلام، شاهدت صفحة الخدمات وأريد مناقشة مشروع." if ar else
                 "Hello Islam, I saw your services page and would like to discuss a project.")
@@ -502,7 +502,7 @@ def index_page(lang):
   <div class="wrap hero-in">
     <span class="eyebrow">{'الخدمات' if ar else 'Services'}</span>
     <h1>{'خدمات تحليل البيانات ولوحات <span class="grad">المؤشرات</span>' if ar else 'Data analysis and dashboard <span class="grad">services</span>'}</h1>
-    <p class="lead">{'خمس خدمات تغطي الطريق من ملف البيانات الخام إلى تقرير تستخدمه كل شهر. كل خدمة بباقات ثلاث، بأسعار ومدد وتعديلات واضحة، والطلب يبدأ برسالة واحدة.' if ar else 'Five services covering the path from a raw data file to a report you use every month. Every service comes with three packages, clear prices, durations and revisions, and an order starts with one message.'}</p>
+    <p class="lead">{'أربع خدمات تغطي الطريق من ملف البيانات الخام إلى تقرير تستخدمه كل شهر. كل خدمة بباقات ثلاث، بأسعار ومدد وتعديلات واضحة، والطلب يبدأ برسالة واحدة.' if ar else 'Four services covering the path from a raw data file to a report you use every month. Every service comes with three packages, clear prices, durations and revisions, and an order starts with one message.'}</p>
     <div class="hero-badges">{rating_badge(lang)}<span class="badge">{'341 مشروعًا · 156 عميلًا · 12 دولة' if ar else '341 projects · 156 clients · 12 countries'}</span></div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#services">{'استعرض الخدمات' if ar else 'Browse the services'}</a>
@@ -514,7 +514,7 @@ def index_page(lang):
         f"""<section class="section" id="services">
   <div class="wrap">
     <div class="section-head">
-      <h2>{'خمس خدمات، كل واحدة بباقاتها' if ar else 'Five services, each with its packages'}</h2>
+      <h2>{'أربع خدمات، كل واحدة بباقاتها' if ar else 'Four services, each with its packages'}</h2>
       <p class="muted">{'الأسعار تبدأ من $69 للتقرير السريع، وتصل إلى $259 للنظام المتكامل. أي عمل خارج الباقات يُتفق على نطاقه وتكلفته بعد مراجعة بياناتك.' if ar else 'Prices start at $69 for a quick report and go to $259 for a full reporting build. Any work outside the packages is scoped and priced after I review your data.'}</p>
     </div>
     <div class="cards">{cards}</div>
@@ -639,7 +639,9 @@ def main():
     for s in SERVICES:
         pages["service-" + s["slug"] + ".html"] = service_page("ar", s)
         pages["en/service-" + s["slug"] + ".html"] = service_page("en", s)
+    rng = __import__('re').compile('([0-9]+)' + chr(8211) + '([0-9]+)')
     for path, body in pages.items():
+        body = rng.sub(lambda m: '<span dir="ltr">' + m.group(1) + '\u2013' + m.group(2) + '</span>', body)
         full = os.path.join(ROOT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True) if os.path.dirname(full) else None
         with open(full, "w", encoding="utf-8") as fh:
