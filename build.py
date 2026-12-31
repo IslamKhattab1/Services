@@ -102,12 +102,9 @@ def header(lang, other_href, active=""):
     return f"""<a class="skip" href="#main">{'تخطَّ إلى المحتوى' if ar else 'Skip to content'}</a>
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="{b}index.html">
-      <span class="mark">IK</span>
-      <span class="brand-txt">
-        <b>{e(SITE['name_ar'] if ar else SITE['name_en'])}</b>
-        <small>{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</small>
-      </span>
+    <a class="brand" href="{b}index.html" aria-label="{e(SITE['name_ar'] if ar else SITE['name_en'])}">
+      <span class="logo">{'إسلام' if ar else 'Islam'}<span class="logo-accent">{' خطاب' if ar else ' Khattab'}</span></span>
+      <span class="brand-txt"><small>{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</small></span>
     </a>
     <nav class="nav" id="site-nav" aria-label="{'صفحات الموقع' if ar else 'Site pages'}">{items}</nav>
     <div class="tools">
@@ -129,8 +126,8 @@ def footer(lang):
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a class="brand" href="{b}index.html">
-        <span class="mark">IK</span>
-        <span class="brand-txt"><b>{e(SITE['name_ar'] if ar else SITE['name_en'])}</b><small>{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</small></span>
+        <span class="logo">{'إسلام' if ar else 'Islam'}<span class="logo-accent">{' خطاب' if ar else ' Khattab'}</span></span>
+        <span class="brand-txt"><small>{e(SITE['tagline_ar'] if ar else SITE['tagline_en'])}</small></span>
       </a>
       <p class="muted">{'أعمل مع فرق في الخليج ومصر عن بُعد. أرد على أول رسالة عادةً خلال ساعة.' if ar else 'I work remotely with teams across the Gulf and Egypt, and answer a first message usually within the hour.'}</p>
       <div class="foot-actions">
@@ -399,7 +396,7 @@ def index_page(lang):
         f"""<section class="hero">
   <div class="wrap hero-in">
     <span class="eyebrow">{'الخدمات' if ar else 'Services'}</span>
-    <h1>{'خدمات تحليل البيانات ولوحات المؤشرات' if ar else 'Data analysis and dashboard services'}</h1>
+    <h1>{'خدمات تحليل البيانات ولوحات <span class="grad">المؤشرات</span>' if ar else 'Data analysis and dashboard <span class="grad">services</span>'}</h1>
     <p class="lead">{'خمس خدمات تغطي الطريق من ملف البيانات الخام إلى تقرير تستخدمه كل شهر. كل خدمة بباقات ثلاث، بأسعار ومدد وتعديلات واضحة، والطلب يبدأ برسالة واحدة.' if ar else 'Five services covering the path from a raw data file to a report you use every month. Every service comes with three packages, clear prices, durations and revisions, and an order starts with one message.'}</p>
     <div class="hero-badges">{rating_badge(lang)}<span class="badge">{'341 مشروعًا · 156 عميلًا · 12 دولة' if ar else '341 projects · 156 clients · 12 countries'}</span></div>
     <div class="hero-cta">
