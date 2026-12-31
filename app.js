@@ -73,8 +73,8 @@
   }[lang];
 
   function read() {
-    var pkg = form ? form.querySelector('input[name="pkg"]:checked') : null;
-    var adds = form ? Array.prototype.slice.call(form.querySelectorAll('input[name="addon"]:checked')) : [];
+    var pkg = document.querySelector('input[name="pkg"]:checked');
+    var adds = Array.prototype.slice.call(document.querySelectorAll('input[name="addon"]:checked'));
     var price = pkg ? parseInt(pkg.getAttribute('data-price'), 10) : 0;
     var labels = adds.map(function (a) { return a.getAttribute('data-label'); });
     adds.forEach(function (a) { price += parseInt(a.getAttribute('data-price'), 10); });
@@ -108,10 +108,14 @@
     if (mailLink) mailLink.setAttribute('href', 'mailto:' + email + '?subject=' + encodeURIComponent(T.subject + service) + '&body=' + encodeURIComponent(msg));
   }
 
-  if (form) {
-    form.addEventListener('change', sync);
-    form.addEventListener('input', sync);
-  }
+  document.addEventListener('change', function (ev) {
+    var n = ev.target && ev.target.getAttribute && ev.target.getAttribute('name');
+    if (n === 'pkg' || n === 'addon') sync();
+  });
+  document.addEventListener('input', function (ev) {
+    var n = ev.target && ev.target.getAttribute && ev.target.getAttribute('name');
+    if (n === 'pkg' || n === 'addon') sync();
+  });
   sync();
 
   /* mobile bar -> scroll to the order card */

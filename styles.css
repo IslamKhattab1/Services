@@ -217,8 +217,8 @@ html[lang="ar"] .hero h1 { max-width: 22ch; }
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
 .svc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
-.card-media { background: var(--surface-2); }
-.card-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+.card-media { background: var(--surface-2); padding: 10px; }
+.card-media img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; object-position: center top; }
 .card-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 20px; flex: 1; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card-num { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .1em; }
@@ -300,7 +300,7 @@ html[data-theme="light"] .svc-card:hover .card-cta { color: var(--text); text-de
 .listing-head .lead { font-size: 16px; color: var(--muted); max-width: 62ch; }
 .listing-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 16px; }
 .listing-media { margin: 24px 0 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
-.listing-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; }
+.listing-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center top; background: var(--surface-2); }
 .block { margin-block-start: 32px; }
 .block h2 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); margin-block-end: 10px; }
 .block > p { font-size: 15px; color: var(--muted); max-width: 66ch; }

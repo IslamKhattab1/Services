@@ -316,7 +316,7 @@ def addons(lang):
     out = ""
     for a in ADDONS:
         out += f"""<label class="addon">
-        <input type="checkbox" name="addon" value="{a['slug']}" data-price="{a['price']}" data-label="{e(a['ar'] if ar else a['en'])} +${a['price']}">
+        <input type="checkbox" form="order-form" name="addon" value="{a['slug']}" data-price="{a['price']}" data-label="{e(a['ar'] if ar else a['en'])} +${a['price']}">
         <span class="addon-body"><b>{e(a['ar'] if ar else a['en'])}</b><span>{e(a['ar_d'] if ar else a['en_d'])}</span></span>
         <span class="addon-price">+${a['price']}</span>
       </label>"""
@@ -412,7 +412,6 @@ def index_page(lang):
         f"""<section class="section" id="services">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">{'الخدمات' if ar else 'Services'}</span>
       <h2>{'خمس خدمات، كل واحدة بباقاتها' if ar else 'Five services, each with its packages'}</h2>
       <p class="muted">{'الأسعار تبدأ من $69 للتقرير السريع، وتصل إلى $259 للنظام المتكامل. أي عمل خارج الباقات يُتفق على نطاقه وتكلفته بعد مراجعة بياناتك.' if ar else 'Prices start at $69 for a quick report and go to $259 for a full reporting build. Any work outside the packages is scoped and priced after I review your data.'}</p>
     </div>
