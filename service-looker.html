@@ -108,25 +108,25 @@
         <h2>إضافات اختيارية</h2>
         <p class="muted">تُضاف إلى أي باقة بسعر ثابت، وتُحسب مرة واحدة، وتُطلب في أول رسالة.</p>
         <div class="addons"><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="slicers" data-price="5" data-label="شرائح تفاعلية +$5">
+        <input type="checkbox" form="order-form" name="addon" value="slicers" data-price="5" data-label="شرائح تفاعلية">
         <span class="addon-body"><b>شرائح تفاعلية</b><span>إضافة الشرائح (Slicers) وجعل اللوحة تفاعلية بالكامل.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="wrangle" data-price="5" data-label="ترتيب البيانات وتنظيفها +$5">
+        <input type="checkbox" form="order-form" name="addon" value="wrangle" data-price="5" data-label="ترتيب البيانات وتنظيفها">
         <span class="addon-body"><b>ترتيب البيانات وتنظيفها</b><span>تنظيف البيانات وترتيبها قبل بناء اللوحة.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="call" data-price="5" data-label="مكالمة شرح 30 دقيقة +$5">
+        <input type="checkbox" form="order-form" name="addon" value="call" data-price="5" data-label="مكالمة شرح 30 دقيقة">
         <span class="addon-body"><b>مكالمة شرح 30 دقيقة</b><span>نصف ساعة لشرح طريقة التحديث وقراءة الأرقام.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="design" data-price="5" data-label="حزمة التصميم +$5">
+        <input type="checkbox" form="order-form" name="addon" value="design" data-price="5" data-label="حزمة التصميم">
         <span class="addon-body"><b>حزمة التصميم</b><span>ألوان وخطوط وأيقونات بتصميم مخصص للوحة.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="followup" data-price="20" data-label="متابعة وتعديلات 30 يومًا +$20">
+        <input type="checkbox" form="order-form" name="addon" value="followup" data-price="20" data-label="متابعة وتعديلات 30 يومًا">
         <span class="addon-body"><b>متابعة وتعديلات 30 يومًا</b><span>متابعة وتعديلات لمدة 30 يومًا بعد التسليم.</span></span>
-        <span class="addon-price">+$20</span>
+        <span class="addon-price" dir="ltr">+$20</span>
       </label></div>
       </section>
     </div>
@@ -181,7 +181,7 @@
       </div>
     </div>
     <div class="dist"><div class="dist-head"><b>5.0 · 12 تقييمًا</b></div><div class="dist-row"><span class="dist-star">5 ★</span><span class="dist-bar"><i style="width:100%"></i></span><span class="dist-n">12</span></div><div class="dist-row"><span class="dist-star">4 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div><div class="dist-row"><span class="dist-star">3 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div><div class="dist-row"><span class="dist-star">2 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div><div class="dist-row"><span class="dist-star">1 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div></div>
-    <div class="revs"><article class="rev">
+    <div class="revs" id="revs"><article class="rev">
         <div class="rev-top"><span class="stars" aria-label="5.0">★★★★★</span><b>5.0</b></div>
         <p class="rev-text">بروفشنال بمعنى الكلمه حدا متعاون</p>
         
@@ -223,7 +223,8 @@
         <p class="rev-text">عمله ممتاز و مُتقن وسريع جداً ما شاء الله ، انصح بالتعامل معه لعمل لتقارير مميزة واحترافية</p>
         
         <div class="rev-who"><b>Haifa A</b><span>لوحة Looker Studio</span></div>
-      </article><article class="rev">
+      </article></div>
+    <div class="revs revs-more" id="revs-more" hidden><article class="rev">
         <div class="rev-top"><span class="stars" aria-label="5.0">★★★★★</span><b>5.0</b></div>
         <p class="rev-text">ونعم الرجل السمح وسيع البال ومبتسم ودائما سريع الرد وافادني بخبراته وملاحظاته
 شكرا اخي الغالي</p>
@@ -247,7 +248,7 @@
         <p class="rev-text">إذا كنت صاحب مشروع تبحث عن شخص أمين وفنان في شغله ويعرف يسمع وأخلاقه في العال، مالكش إلا إسلام، احترافية في الشغل، دقة في المواعيد فاهم شغله كويس، يعرف يسأل حتى يجيب لك إلي تحتاجه في شغلك، ودي أكون شاعر حتى أمدحه بس مافيه كلام يسعف، شكرا لك إسلام على المعرفة الطيبة دي، حمد، مطور أعمال بيحاول يعمل حاجة أحسن</p>
         
         <div class="rev-who"><b>حمد ش</b><span>لوحة Looker Studio</span></div>
-      </article></div>
+      </article></div><button class="btn btn-ghost revs-toggle" type="button" data-revs-toggle>عرض كل التقييمات (12)</button>
     
     <p class="muted small">كل تقييم معروض بعنوان الخدمة التي كُتب عنها، والنص كما كتبه العميل.</p>
   </div>

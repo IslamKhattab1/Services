@@ -108,25 +108,25 @@
         <h2>Optional add-ons</h2>
         <p class="muted">Added to any package at a fixed price, charged once, and asked for in the first message.</p>
         <div class="addons"><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="slicers" data-price="5" data-label="Slicers +$5">
+        <input type="checkbox" form="order-form" name="addon" value="slicers" data-price="5" data-label="Slicers">
         <span class="addon-body"><b>Slicers</b><span>Slicers added and the dashboard made fully interactive.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="wrangle" data-price="5" data-label="Data wrangling and cleaning +$5">
+        <input type="checkbox" form="order-form" name="addon" value="wrangle" data-price="5" data-label="Data wrangling and cleaning">
         <span class="addon-body"><b>Data wrangling and cleaning</b><span>The data cleaned and arranged before the build.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="call" data-price="5" data-label="30-minute walkthrough call +$5">
+        <input type="checkbox" form="order-form" name="addon" value="call" data-price="5" data-label="30-minute walkthrough call">
         <span class="addon-body"><b>30-minute walkthrough call</b><span>Half an hour on how to refresh it and read the numbers.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="design" data-price="5" data-label="Design package +$5">
+        <input type="checkbox" form="order-form" name="addon" value="design" data-price="5" data-label="Design package">
         <span class="addon-body"><b>Design package</b><span>Colours, fonts and icons designed for the dashboard.</span></span>
-        <span class="addon-price">+$5</span>
+        <span class="addon-price" dir="ltr">+$5</span>
       </label><label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="followup" data-price="20" data-label="30 days of follow-up and edits +$20">
+        <input type="checkbox" form="order-form" name="addon" value="followup" data-price="20" data-label="30 days of follow-up and edits">
         <span class="addon-body"><b>30 days of follow-up and edits</b><span>Follow-up and edits for 30 days after delivery.</span></span>
-        <span class="addon-price">+$20</span>
+        <span class="addon-price" dir="ltr">+$20</span>
       </label></div>
       </section>
     </div>
@@ -181,7 +181,7 @@
       </div>
     </div>
     <div class="dist"><div class="dist-head"><b>4.9 · 44 reviews</b></div><div class="dist-row"><span class="dist-star">5 ★</span><span class="dist-bar"><i style="width:98%"></i></span><span class="dist-n">43</span></div><div class="dist-row"><span class="dist-star">4 ★</span><span class="dist-bar"><i style="width:2%"></i></span><span class="dist-n">1</span></div><div class="dist-row"><span class="dist-star">3 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div><div class="dist-row"><span class="dist-star">2 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div><div class="dist-row"><span class="dist-star">1 ★</span><span class="dist-bar"><i style="width:0%"></i></span><span class="dist-n">0</span></div></div>
-    <div class="revs"><article class="rev">
+    <div class="revs" id="revs"><article class="rev">
         <div class="rev-top"><span class="stars" aria-label="5.0">★★★★★</span><b>5.0</b></div>
         <p class="rev-text">Islam is a professional in his work and carries out what is required in the most complete way.</p>
         
@@ -228,7 +228,8 @@
         <p class="rev-text">أنجز المهمه في وقت قياسي في اقل من 12 ساعه بإتقان وتصميم رائع مش اخر تعامل معاه انصح بالعمل معه</p>
         <span class="rev-note">(written in Arabic)</span>
         <div class="rev-who"><b>Maria A.</b><span>Excel dashboard</span></div>
-      </article><article class="rev">
+      </article></div>
+    <div class="revs revs-more" id="revs-more" hidden><article class="rev">
         <div class="rev-top"><span class="stars" aria-label="5.0">★★★★★</span><b>5.0</b></div>
         <p class="rev-text">عمل اكثر من رااائع انسان فاهم شغله مضبوط وسريع ودقيق انصح فيه جدا جدا والف شكر</p>
         <span class="rev-note">(written in Arabic)</span>
@@ -435,7 +436,7 @@
         <p class="rev-text">إسلام محترف ومتمكن من عمله، متعاون جدا ويهمه تنفيذ المهمة بالشكل المرضي ، وليس مجرد الإنجاز</p>
         <span class="rev-note">(written in Arabic)</span>
         <div class="rev-who"><b>Yaser A</b><span>Excel dashboard</span></div>
-      </article></div>
+      </article></div><button class="btn btn-ghost revs-toggle" type="button" data-revs-toggle>Show all 44 reviews</button>
     
     <p class="muted small">Each review is shown with the service it was written for, and the text is the client's own.</p>
   </div>

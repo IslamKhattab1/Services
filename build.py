@@ -357,6 +357,11 @@ def reviews_block(lang, key=None, limit=None):
     shown = items[:limit] if limit else items
     avg = (f'{RATING["score"]}' if not key else (next((x["rating"] for x in SERVICES if x["key"] == key), RATING["score"])))
     label = f'{avg} · {len(items)} {"تقييمًا" if ar else "reviews"}'
+    hidden_block = ""
+    if len(shown) > 8:
+        hidden_block = (f'<div class="revs revs-more" id="revs-more" hidden>{review_cards(lang, shown[8:])}</div>'
+                        f'<button class="btn btn-ghost revs-toggle" type="button" data-revs-toggle>'
+                        f'{"عرض كل التقييمات (" + str(len(shown)) + ")" if ar else "Show all " + str(len(shown)) + " reviews"}</button>')
     note_tail = ('كل تقييم معروض بعنوان الخدمة التي كُتب عنها، والنص كما كتبه العميل.'
                  if ar else "Each review is shown with the service it was written for, and the text is the client's own.")
     more = ""
@@ -371,7 +376,8 @@ def reviews_block(lang, key=None, limit=None):
       </div>
     </div>
     {dist_block(lang, items, label)}
-    <div class="revs">{review_cards(lang, shown)}</div>
+    <div class="revs" id="revs">{review_cards(lang, shown[:8])}</div>
+    {hidden_block}
     {more}
     <p class="muted small">{note_tail}</p>
   </div>
@@ -418,9 +424,9 @@ def addons(lang):
     out = ""
     for a in ADDONS:
         out += f"""<label class="addon">
-        <input type="checkbox" form="order-form" name="addon" value="{a['slug']}" data-price="{a['price']}" data-label="{e(a['ar'] if ar else a['en'])} +${a['price']}">
+        <input type="checkbox" form="order-form" name="addon" value="{a['slug']}" data-price="{a['price']}" data-label="{e(a['ar'] if ar else a['en'])}">
         <span class="addon-body"><b>{e(a['ar'] if ar else a['en'])}</b><span>{e(a['ar_d'] if ar else a['en_d'])}</span></span>
-        <span class="addon-price">+${a['price']}</span>
+        <span class="addon-price" dir="ltr">+${a['price']}</span>
       </label>"""
     return out
 

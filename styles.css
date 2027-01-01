@@ -510,3 +510,6 @@ html[lang="ar"] .oc-head { letter-spacing: 0; text-transform: none; font-size: 1
   .provider { grid-template-columns: 1fr; justify-items: start; }
   .provider-photo { width: 96px; height: 96px; }
 }
+.revs-toggle { margin-block-start: 18px; }
+.revs-more { margin-block-start: 16px; }
+[hidden] { display: none !important; }

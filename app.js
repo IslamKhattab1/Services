@@ -77,11 +77,13 @@
     var adds = Array.prototype.slice.call(document.querySelectorAll('input[name="addon"]:checked'));
     var price = pkg ? parseInt(pkg.getAttribute('data-price'), 10) : 0;
     var labels = adds.map(function (a) { return a.getAttribute('data-label'); });
+    var prices = adds.map(function (a) { return a.getAttribute('data-price'); });
     adds.forEach(function (a) { price += parseInt(a.getAttribute('data-price'), 10); });
     return {
       pkgLabel: pkg ? pkg.getAttribute('data-label') : '',
       pkgPrice: pkg ? parseInt(pkg.getAttribute('data-price'), 10) : 0,
       addonLabels: labels,
+      addonPrices: prices,
       total: price
     };
   }
@@ -91,7 +93,9 @@
       T.intro,
       T.service + ': ' + service,
       T.pkg + ': ' + o.pkgLabel + ' — $' + o.pkgPrice,
-      T.addons + ': ' + (o.addonLabels.length ? o.addonLabels.join(lang === 'ar' ? '، ' : ', ') : T.none),
+      T.addons + ': ' + (o.addonPrices.length
+        ? o.addonLabels.map(function (l, i) { return l + ' (+$' + o.addonPrices[i] + ')'; }).join(lang === 'ar' ? '، ' : ', ')
+        : T.none),
       T.total + ': $' + o.total,
       T.tail
     ].join('\n');
@@ -142,5 +146,16 @@
       document.querySelectorAll('.thumb').forEach(function (b) { b.classList.remove('is-on'); });
       btn.classList.add('is-on');
     });
+  });
+})();
+
+/* reveal the rest of the reviews */
+(function () {
+  var btn = document.querySelector('[data-revs-toggle]');
+  var more = document.getElementById('revs-more');
+  if (!btn || !more) return;
+  btn.addEventListener('click', function () {
+    more.hidden = false;
+    btn.hidden = true;
   });
 })();
